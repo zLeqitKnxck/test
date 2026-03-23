@@ -1,0 +1,29 @@
+workflows:
+  ios-adhoc:
+    name: HalloIpa iOS Ad Hoc
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.zleqitknxck.halloipa
+      vars:
+        BUNDLE_ID: "com.zleqitknxck.halloipa"
+        XCODE_PROJECT: "HalloIpa.xcodeproj"
+        XCODE_SCHEME: "HalloIpa"
+    scripts:
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles
+      - name: Build ipa for distribution
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
