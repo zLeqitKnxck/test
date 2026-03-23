@@ -1,13 +1,13 @@
 workflows:
-  ios-adhoc:
-    name: HalloIpa iOS Ad Hoc
+  ios-development:
+    name: HalloIpa iOS Development
     max_build_duration: 120
     instance_type: mac_mini_m2
     environment:
       xcode: latest
       cocoapods: default
       ios_signing:
-        distribution_type: ad_hoc
+        distribution_type: development
         bundle_identifier: com.zleqitknxck.halloipa
       vars:
         BUNDLE_ID: "com.zleqitknxck.halloipa"
